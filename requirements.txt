@@ -1,0 +1,3 @@
+# Only needed for encrypted exports (Aegis, 2FAS): AES-GCM decryption.
+# Plain exports and the tests otherwise use the standard library alone.
+cryptography>=2.0
