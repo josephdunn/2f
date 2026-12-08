@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Terminal OTP viewer.
 
-Usage: otp.py [EXPORT]   (default: newest aegis-export*.json in cwd)
+Usage: otp.py [EXPORT [SEARCH...]]   (default: newest aegis-export*.json in cwd)
+
+SEARCH, if given, is the starting filter, as if typed after startup.
 
 Reads Aegis JSON exports (plain or encrypted), 2FAS .2fas/.json backups (plain or
 encrypted), and text files of otpauth:// or Google Authenticator
@@ -308,7 +310,7 @@ def put(scr, y: int, x: int, text: str, attr: int = 0) -> None:
             pass
 
 
-def run(scr, entries: list[Entry]) -> None:
+def run(scr, entries: list[Entry], query: str) -> None:
     try:
         curses.curs_set(0)
     except curses.error:
@@ -327,7 +329,6 @@ def run(scr, entries: list[Entry]) -> None:
 
     periods = Counter(e.period for e in entries if e.kind in ("totp", "steam"))
     period = periods.most_common(1)[0][0] if periods else 30
-    query = ""
     sel = top = 0
 
     while True:
@@ -417,7 +418,7 @@ def main() -> None:
     except (LoadError, OSError, ValueError) as e:
         sys.exit(f"{path}: {e}")
     entries.sort(key=lambda e: e.search)
-    curses.wrapper(run, entries)
+    curses.wrapper(run, entries, " ".join(sys.argv[2:]))
 
 
 if __name__ == "__main__":

@@ -11,10 +11,14 @@ Python 3.10 or newer. Encrypted exports also need the `cryptography` package:
 
 ## Usage
 
-    ./otp.py EXPORT_FILE
+    ./otp.py EXPORT_FILE [SEARCH]
 
 With no argument it uses the newest `aegis-export*.json` in the current
 directory. Encrypted files ask for the password before starting.
+
+SEARCH, if given, is used as the starting filter, the same as typing it after
+the list appears. Several words are joined with spaces. For example,
+`./otp.py export.json goog` starts with only the Google entries shown.
 
 Keys:
 
